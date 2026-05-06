@@ -1,0 +1,16 @@
+package org.example.ecommerce.cart.dto;
+
+import jakarta.validation.constraints.*;
+import lombok.Data;
+
+@Data
+public class CartItemRequest {
+
+    @NotNull(message = "Product ID is required")
+    private Long productId;
+
+    @NotNull
+    @Min(value = 1, message = "Quantity must be at least 1")
+    @Max(value = 100, message = "Maximum quantity per item is 100")
+    private Integer quantity;
+}
